@@ -71,22 +71,22 @@ func (e *passwordEphemeralResource) Schema(ctx context.Context, req ephemeral.Sc
 				},
 			},
 			"special": schema.BoolAttribute{
-				Description: "Include special characters in the result. These are `!@#$%&*()-_=+[]{}<>:?`. Default value is `true`.",
+				Description: "Include special characters in the character pool; this does not guarantee any in the result. Use `min_special` to set a minimum. These are `!@#$%&*()-_=+[]{}<>:?`. Default value is `true`.",
 				Optional:    true,
 				Computed:    true,
 			},
 			"upper": schema.BoolAttribute{
-				Description: "Include uppercase alphabet characters in the result. Default value is `true`.",
+				Description: "Include uppercase alphabet characters in the character pool; this does not guarantee any in the result. Use `min_upper` to set a minimum. Default value is `true`.",
 				Optional:    true,
 				Computed:    true,
 			},
 			"lower": schema.BoolAttribute{
-				Description: "Include lowercase alphabet characters in the result. Default value is `true`.",
+				Description: "Include lowercase alphabet characters in the character pool; this does not guarantee any in the result. Use `min_lower` to set a minimum. Default value is `true`.",
 				Optional:    true,
 				Computed:    true,
 			},
 			"numeric": schema.BoolAttribute{
-				Description: "Include numeric characters in the result. Default value is `true`. " +
+				Description: "Include numeric characters in the character pool; this does not guarantee any in the result. Use `min_numeric` to set a minimum. Default value is `true`. " +
 					"If `numeric`, `upper`, `lower`, and `special` are all configured, at least one " +
 					"of them must be set to `true`.",
 				Optional: true,
